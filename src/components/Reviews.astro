@@ -5,14 +5,14 @@ import review2 from "../assets/images/review tax services 2.webp";
 import review3 from "../assets/images/reseña tax services 3.webp";
 import review4 from "../assets/images/reseña tax services 4.webp";
 
-const { lang } = Astro.props as { lang: any };
+const { lang } = Astro.props as { lang: "en" | "es" };
 const t = (translations as any)[lang];
 
 // Images imported for Astro optimization and production path resolving
 const reviewImages = [review1, review2, review3, review4];
 
-// Double the array for the marquee effect on desktop
-const loopedReviews = [...reviewImages, ...reviewImages];
+// Triple the array for the marquee effect on ultra-wide desktop screens
+const loopedReviews = [...reviewImages, ...reviewImages, ...reviewImages];
 ---
 
 <section
@@ -70,7 +70,7 @@ const loopedReviews = [...reviewImages, ...reviewImages];
             {
                 loopedReviews.map((src, index) => (
                     <div class="px-6 shrink-0">
-                        <div class="bg-white rounded-[2.5rem] p-6 shadow-2xl shadow-slate-200/50 border border-slate-100 flex items-center justify-center h-64 lg:h-72 w-[380px] lg:w-[450px] hover:-translate-y-2 transition-transform duration-500 overflow-hidden">
+                        <div class="bg-white rounded-[2.5rem] p-6 shadow-2xl shadow-slate-200/50 border border-slate-100 flex items-center justify-center h-64 lg:h-72 2xl:h-80 w-[380px] lg:w-[450px] 2xl:w-[550px] hover:-translate-y-2 transition-transform duration-500 overflow-hidden">
                             <img
                                 src={src.src}
                                 alt={`Review ${index + 1}`}
@@ -91,7 +91,7 @@ const loopedReviews = [...reviewImages, ...reviewImages];
             transform: translateX(0);
         }
         100% {
-            transform: translateX(-50%);
+            transform: translateX(-33.33%);
         }
     }
 

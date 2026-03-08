@@ -57,9 +57,9 @@ const Contact = ({ lang }) => {
 
                     <div className="space-y-10 w-full">
                         {[
-                            { icon: MapPin, title: isEn ? "Office Address" : "Dirección de Oficina", detail: "4603 N Armenia Ave, Tampa, FL 33603" },
-                            { icon: Phone, title: isEn ? "Direct Phones" : "Teléfonos Directos", detail: "(813) 930-8015 / (813) 416-2166" },
-                            { icon: Mail, title: isEn ? "Email Inquiries" : "Consultas por Email", detail: "contact@cevtaxes.com" }
+                            { icon: MapPin, title: t.contact.info.address.t, detail: t.contact.info.address.d },
+                            { icon: Phone, title: t.contact.info.phone.t, detail: t.contact.info.phone.d },
+                            { icon: Mail, title: t.contact.info.email.t, detail: t.contact.info.email.d }
                         ].map((item, i) => (
                             <div key={i} className="flex flex-col lg:flex-row items-center lg:items-start gap-4 lg:gap-6 group">
                                 <div className="w-14 h-14 bg-[#2b4c8c]/5 rounded-2xl flex items-center justify-center text-[#2b4c8c] group-hover:bg-[#2b4c8c] group-hover:text-white transition-all shrink-0 shadow-sm border border-slate-100">
@@ -76,13 +76,13 @@ const Contact = ({ lang }) => {
                     <div className="p-8 lg:p-10 w-full max-w-sm lg:max-w-none bg-slate-50 rounded-[2.5rem] border border-slate-100 shadow-inner">
                         <div className="flex justify-center lg:justify-start items-center gap-4 text-[#2b4c8c] mb-8">
                             <Clock size={22} className="shrink-0" />
-                            <span className="font-black text-xs uppercase tracking-[0.3em] border-b border-[#2b4c8c] pb-1">{isEn ? 'Office Hours' : 'Horario de Atención'}</span>
+                            <span className="font-black text-xs uppercase tracking-[0.3em] border-b border-[#2b4c8c] pb-1">{t.contact.info.hours.title}</span>
                         </div>
                         <div className="space-y-5">
                             {[
-                                { days: isEn ? "Mon - Fri" : "Lun - Vie", hours: "9:00 AM - 6:00 PM" },
-                                { days: isEn ? "Sat" : "Sáb", hours: "10:00 AM - 4:00 PM" },
-                                { days: isEn ? "Sun" : "Dom", hours: isEn ? "Closed" : "Cerrado", closed: true }
+                                { days: t.contact.info.hours.monFri, hours: "9:00 AM - 6:00 PM" },
+                                { days: t.contact.info.hours.sat, hours: "10:00 AM - 4:00 PM" },
+                                { days: t.contact.info.hours.sun, hours: t.contact.info.hours.closed, closed: true }
                             ].map((slot, i) => (
                                 <div key={i} className="flex justify-between items-center text-sm font-black border-b border-slate-200/60 pb-3 last:border-0">
                                     <span className="text-slate-600 uppercase tracking-widest text-[11px]">{slot.days}</span>
@@ -112,12 +112,12 @@ const Contact = ({ lang }) => {
                     <div className="absolute top-0 right-0 w-80 h-80 bg-[#2b4c8c] opacity-20 blur-[100px]"></div>
                     <div className="relative z-10">
                         <h3 className="text-3xl font-black text-white uppercase tracking-tighter mb-10 text-center">
-                            {lang === 'es' ? 'Envíenos un mensaje' : 'Send us a message'}
+                            {t.contact.form.title}
                         </h3>
                         <form className="space-y-6" onSubmit={handleSubmit}>
                             {status === 'success' && (
                                 <div className="bg-green-500/20 border border-green-500/50 text-green-200 p-4 rounded-xl text-center font-bold text-sm mb-6">
-                                    {isEn ? 'Thank you! Your message has been sent successfully.' : '¡Gracias! Su mensaje ha sido enviado correctamente.'}
+                                    {t.contact.form.successMsg}
                                 </div>
                             )}
                             <div className="grid md:grid-cols-2 gap-6">
@@ -154,9 +154,9 @@ const Contact = ({ lang }) => {
                                             'bg-[#84bd47] text-[#0a1a3a] hover:bg-white active:scale-95'
                                     }`}
                             >
-                                {status === 'submitting' ? (isEn ? 'Sending...' : 'Enviando...') :
-                                    status === 'success' ? (isEn ? 'Message Sent!' : '¡Mensaje Enviado!') :
-                                        status === 'error' ? (isEn ? 'Error. Try Again' : 'Error. Intente Nuevamente') :
+                                {status === 'submitting' ? t.contact.form.sending :
+                                    status === 'success' ? t.contact.form.sent :
+                                        status === 'error' ? t.contact.form.error :
                                             t.contact.form.submit}
                             </button>
                         </form>

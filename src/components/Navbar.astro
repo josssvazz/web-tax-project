@@ -2,8 +2,8 @@
 import CEVLogo from "./CEVLogo.astro";
 import { translations } from "../constants/translations";
 
-const { lang } = Astro.props;
-const t = translations[lang];
+const { lang } = Astro.props as { lang: "en" | "es" };
+const t = (translations as any)[lang];
 const isEn = lang === "en";
 
 // Inline SVGs for icons
@@ -150,7 +150,7 @@ const GlobeIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24
                         mobileMenu &&
                         !mobileMenu.classList.contains("hidden")
                     ) {
-                        menuBtn.click();
+                        (menuBtn as HTMLElement).click();
                     }
                 }
             });

@@ -1,13 +1,13 @@
 ---
 import { translations } from "../constants/translations";
-const { lang } = Astro.props;
-const t = translations[lang];
+const { lang } = Astro.props as { lang: "en" | "es" };
+const t = (translations as any)[lang];
 
 // Prepare SEO Schema
 const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: t.faq.items.map((item) => ({
+    mainEntity: (t.faq.items as any[]).map((item) => ({
         "@type": "Question",
         name: item.q,
         acceptedAnswer: {
@@ -34,7 +34,7 @@ const faqSchema = {
 
         <div class="space-y-4">
             {
-                t.faq.items.map((item, index) => (
+                (t.faq.items as any[]).map((item, index) => (
                     <div class="faq-item border border-slate-100 rounded-3xl overflow-hidden transition-all duration-300 hover:border-[#2b4c8c]/20 hover:shadow-xl hover:shadow-[#2b4c8c]/5">
                         <button
                             class="faq-trigger w-full flex items-center justify-between p-6 lg:p-8 text-left bg-white transition-colors"
@@ -83,9 +83,11 @@ const faqSchema = {
 
         triggers.forEach((trigger) => {
             trigger.addEventListener("click", () => {
-                const item = trigger.closest(".faq-item");
-                const content = item.querySelector(".faq-content");
-                const icon = trigger.querySelector(".faq-icon");
+                const item = trigger.closest(".faq-item") as HTMLElement;
+                const content = item?.querySelector(
+                    ".faq-content",
+                ) as HTMLElement;
+                const icon = trigger.querySelector(".faq-icon") as HTMLElement;
                 const isExpanded =
                     trigger.getAttribute("aria-expanded") === "true";
 
@@ -95,30 +97,37 @@ const faqSchema = {
                     .forEach((otherTrigger) => {
                         if (otherTrigger !== trigger) {
                             otherTrigger.setAttribute("aria-expanded", "false");
-                            const otherContent = otherTrigger
-                                .closest(".faq-item")
-                                .querySelector(".faq-content");
-                            const otherIcon =
-                                otherTrigger.querySelector(".faq-icon");
-                            otherContent.style.maxHeight = "0";
-                            otherIcon.style.transform = "rotate(0deg)";
-                            otherTrigger
-                                .closest(".faq-item")
-                                .classList.remove("bg-slate-50/80");
+                            const otherItem = otherTrigger.closest(
+                                ".faq-item",
+                            ) as HTMLElement;
+                            const otherContent = otherItem?.querySelector(
+                                ".faq-content",
+                            ) as HTMLElement;
+                            const otherIcon = otherTrigger.querySelector(
+                                ".faq-icon",
+                            ) as HTMLElement;
+
+                            if (otherContent)
+                                otherContent.style.maxHeight = "0";
+                            if (otherIcon)
+                                otherIcon.style.transform = "rotate(0deg)";
+                            if (otherItem)
+                                otherItem.classList.remove("bg-slate-50/80");
                         }
                     });
 
                 // Toggle current item
                 if (isExpanded) {
                     trigger.setAttribute("aria-expanded", "false");
-                    content.style.maxHeight = "0";
-                    icon.style.transform = "rotate(0deg)";
-                    item.classList.remove("bg-slate-50/80");
+                    if (content) content.style.maxHeight = "0";
+                    if (icon) icon.style.transform = "rotate(0deg)";
+                    if (item) item.classList.remove("bg-slate-50/80");
                 } else {
                     trigger.setAttribute("aria-expanded", "true");
-                    content.style.maxHeight = content.scrollHeight + "px";
-                    icon.style.transform = "rotate(45deg)";
-                    item.classList.add("bg-slate-50/80");
+                    if (content)
+                        content.style.maxHeight = content.scrollHeight + "px";
+                    if (icon) icon.style.transform = "rotate(45deg)";
+                    if (item) item.classList.add("bg-slate-50/80");
                 }
             });
         });

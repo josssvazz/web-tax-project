@@ -7,7 +7,11 @@ export const translations = {
       title2: "Professional Services Nationwide",
       subtitle: "Trusted financial guidance for over 30 years. We provide comprehensive tax and accounting solutions for individuals and businesses across all 50 states. We speak your language and protect your financial future.",
       btnPrimary: "Schedule Consultation",
-      btnSecondary: "Our Services"
+      btnSecondary: "Our Services",
+      stats: {
+        years: "Years of Experience",
+        states: "States Covered"
+      }
     },
     about: {
       badge: "Est. 2005",
@@ -69,13 +73,30 @@ export const translations = {
     contact: {
       title: "Contact Our Tampa Tax Office Today",
       subtitle: "Leave your financial worries to us. Reach out to our Tampa office today.",
+      info: {
+        address: { t: "Office Address", d: "4603 N Armenia Ave, Tampa, FL 33603" },
+        phone: { t: "Direct Phones", d: "(813) 930-8015 / (813) 416-2166" },
+        email: { t: "Email Inquiries", d: "contact@cevtaxes.com" },
+        hours: {
+          title: "Office Hours",
+          monFri: "Mon - Fri",
+          sat: "Sat",
+          sun: "Sun",
+          closed: "Closed"
+        }
+      },
       form: {
+        title: "Send us a message",
         name: "Full Name",
         phone: "Phone Number",
         email: "Email Address",
         service: "Select Service",
         message: "Tell us about your needs...",
-        submit: "Send Message"
+        submit: "Send Message",
+        sending: "Sending...",
+        sent: "Message Sent!",
+        error: "Error. Try Again",
+        successMsg: "Thank you! Your message has been sent successfully."
       }
     },
     reviews: {
@@ -117,7 +138,11 @@ export const translations = {
       title2: "Servicios Profesionales a Nivel Nacional",
       subtitle: "Asesoría financiera de confianza por más de 30 años. Brindamos soluciones integrales de impuestos y contabilidad para individuos y empresas en los 50 estados. Hablamos su idioma y protegemos su futuro financiero.",
       btnPrimary: "Agendar Consulta",
-      btnSecondary: "Ver Servicios"
+      btnSecondary: "Ver Servicios",
+      stats: {
+        years: "Años de Experiencia",
+        states: "Estados Atendidos"
+      }
     },
     about: {
       badge: "Desde 2005",
@@ -179,13 +204,30 @@ export const translations = {
     contact: {
       title: "Contacte Nuestra Oficina en Tampa Hoy",
       subtitle: "Deje sus preocupaciones financieras en nuestras manos. Contáctenos hoy mismo.",
+      info: {
+        address: { t: "Dirección de Oficina", d: "4603 N Armenia Ave, Tampa, FL 33603" },
+        phone: { t: "Teléfonos Directos", d: "(813) 930-8015 / (813) 416-2166" },
+        email: { t: "Consultas por Email", d: "contact@cevtaxes.com" },
+        hours: {
+          title: "Horario de Atención",
+          monFri: "Lun - Vie",
+          sat: "Sáb",
+          sun: "Dom",
+          closed: "Cerrado"
+        }
+      },
       form: {
+        title: "Envíenos un mensaje",
         name: "Nombre Completo",
         phone: "Teléfono",
         email: "Correo Electrónico",
         service: "Seleccione Servicio",
         message: "Cuéntenos sus necesidades...",
-        submit: "Enviar Mensaje"
+        submit: "Enviar Mensaje",
+        sending: "Enviando...",
+        sent: "¡Mensaje Enviado!",
+        error: "Error. Intente Nuevamente",
+        successMsg: "¡Gracias! Su mensaje ha sido enviado correctamente."
       }
     },
     reviews: {

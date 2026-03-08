@@ -1,7 +1,7 @@
 ---
 import { translations } from "../constants/translations";
-const { lang } = Astro.props;
-const t = translations[lang];
+const { lang } = Astro.props as { lang: "en" | "es" };
+const t = (translations as any)[lang];
 
 const FileTextIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-text"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>`;
 const CalculatorIcon38 = `<svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-calculator"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>`;
@@ -51,7 +51,7 @@ const addContents = [
             </p>
         </div>
 
-        <div class="grid lg:grid-cols-3 gap-8 lg:gap-10 mb-20">
+        <div class="grid lg:grid-cols-3 gap-8 lg:gap-10 2xl:gap-16 mb-20">
             {
                 coreServices.map((service) => (
                     <div class="bg-white p-10 rounded-[2.5rem] shadow-xl shadow-slate-200/50 border border-slate-100 hover:border-[#84bd47] transition-all group">
@@ -66,7 +66,7 @@ const addContents = [
                             {service.desc}
                         </p>
                         <ul class="space-y-5">
-                            {service.list.map((item) => (
+                            {service.list.map((item: string) => (
                                 <li class="flex items-start gap-4 text-slate-500 font-bold text-sm leading-snug">
                                     <div class="w-2 h-2 rounded-full bg-[#84bd47] mt-1.5 shrink-0 shadow-sm shadow-[#84bd47]" />
                                     <span>{item}</span>
