@@ -1,15 +1,15 @@
 ---
 import { translations } from "../constants/translations";
-const { lang } = Astro.props;
-const t = translations[lang];
+import review1 from "../assets/images/reseña tax services 1.webp";
+import review2 from "../assets/images/review tax services 2.webp";
+import review3 from "../assets/images/reseña tax services 3.webp";
+import review4 from "../assets/images/reseña tax services 4.webp";
 
-// Images uploaded by the user to the local assets folder
-const reviewImages = [
-    "/src/assets/images/reseña tax services 1.webp",
-    "/src/assets/images/review tax services 2.webp",
-    "/src/assets/images/reseña tax services 3.webp",
-    "/src/assets/images/reseña tax services 4.webp",
-];
+const { lang } = Astro.props as { lang: any };
+const t = (translations as any)[lang];
+
+// Images imported for Astro optimization and production path resolving
+const reviewImages = [review1, review2, review3, review4];
 
 // Double the array for the marquee effect on desktop
 const loopedReviews = [...reviewImages, ...reviewImages];
@@ -38,7 +38,7 @@ const loopedReviews = [...reviewImages, ...reviewImages];
                 reviewImages.map((src, index) => (
                     <div class="bg-white rounded-3xl p-2 shadow-xl shadow-slate-200/60 border border-slate-100 overflow-hidden">
                         <img
-                            src={src}
+                            src={src.src}
                             alt={`Review ${index + 1}`}
                             class="w-full h-auto object-contain rounded-2xl"
                             loading="lazy"
@@ -72,7 +72,7 @@ const loopedReviews = [...reviewImages, ...reviewImages];
                     <div class="px-6 shrink-0">
                         <div class="bg-white rounded-[2.5rem] p-6 shadow-2xl shadow-slate-200/50 border border-slate-100 flex items-center justify-center h-64 lg:h-72 w-[380px] lg:w-[450px] hover:-translate-y-2 transition-transform duration-500 overflow-hidden">
                             <img
-                                src={src}
+                                src={src.src}
                                 alt={`Review ${index + 1}`}
                                 class="max-w-full max-h-full object-contain pointer-events-none"
                                 loading="lazy"
