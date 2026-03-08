@@ -1,0 +1,34 @@
+---
+import CEVLogo from "./CEVLogo.astro";
+const { lang } = Astro.props;
+const isEn = lang === "en";
+---
+
+<footer class="bg-white py-20 border-t border-slate-100">
+    <div
+        class="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col items-center text-center"
+    >
+        <CEVLogo
+            class="h-24 w-auto mb-12 opacity-40 hover:opacity-100 transition-opacity duration-700"
+        />
+        <div class="w-24 h-1 bg-[#84bd47] mb-12 rounded-full"></div>
+        <p
+            class="text-[#2b4c8c] font-black text-[11px] uppercase tracking-[0.4em] mb-4 max-w-2xl"
+        >
+            CEV Tax Accounting Services LLC • Tampa, Florida • {
+                isEn
+                    ? "Certified IRS Tax Preparer"
+                    : "Preparador de Impuestos Certificado del IRS"
+            }
+        </p>
+        <p
+            class="text-slate-500 text-[10px] font-bold uppercase tracking-[0.3em]"
+        >
+            &copy; {new Date().getFullYear()} — {
+                isEn
+                    ? "Directed by Carlos Velandia, CPA"
+                    : "Dirigido por Carlos Velandia, CPA"
+            }
+        </p>
+    </div>
+</footer>

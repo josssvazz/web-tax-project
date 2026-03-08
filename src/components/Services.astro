@@ -1,0 +1,121 @@
+---
+import { translations } from "../constants/translations";
+const { lang } = Astro.props;
+const t = translations[lang];
+
+const FileTextIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-text"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>`;
+const CalculatorIcon38 = `<svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-calculator"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>`;
+const DollarSignIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-dollar-sign"><line x1="12" x2="12" y1="2" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>`;
+
+const BriefcaseIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-[#84bd47] group-hover:text-[#0a1a3a] transition-colors"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg>`;
+const CalculatorIcon24 = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-[#84bd47] group-hover:text-[#0a1a3a] transition-colors"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>`;
+const StampIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-[#84bd47] group-hover:text-[#0a1a3a] transition-colors"><path d="M5 22h14"/><path d="M19.27 13.73A2.5 2.5 0 0 0 17.5 13h-11A2.5 2.5 0 0 0 4 15.5V17a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-1.5c0-.66-.27-1.3-.73-1.77Z"/><path d="M14 13V8.5C14 7 15 7 15 5a3 3 0 0 0-3-3c-1.66 0-3 1.34-3 3 0 2 1 2 1 3.5V13"/></svg>`;
+const FingerprintIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-[#84bd47] group-hover:text-[#0a1a3a] transition-colors"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/></svg>`;
+const FileBadgeIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-[#84bd47] group-hover:text-[#0a1a3a] transition-colors"><path d="M4 7V4a2 2 0 0 1 2-2h10l5 5v13a2 2 0 0 1-2 2H9"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M5 10a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/><path d="m2 15 1.5 6 1.5-1.5L6.5 21 8 15"/></svg>`;
+const UserCheckIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-[#84bd47] group-hover:text-[#0a1a3a] transition-colors"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg>`;
+
+const coreServices = [
+    { icon: FileTextIcon, ...t.services.s1 },
+    { icon: CalculatorIcon38, ...t.services.s2 },
+    { icon: DollarSignIcon, ...t.services.s3 },
+];
+const addIconsList = [
+    BriefcaseIcon,
+    CalculatorIcon24,
+    StampIcon,
+    FingerprintIcon,
+    FileBadgeIcon,
+    UserCheckIcon,
+];
+const addContents = [
+    t.additional.s1,
+    t.additional.s2,
+    t.additional.s3,
+    t.additional.s4,
+    t.additional.s5,
+    t.additional.s6,
+];
+---
+
+<section id="services" class="py-24 bg-slate-50 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
+        <div class="text-center mb-20 max-w-3xl mx-auto">
+            <h2
+                class="text-4xl lg:text-5xl font-black text-[#2b4c8c] uppercase tracking-tighter mb-6"
+            >
+                {t.services.title}
+            </h2>
+            <div class="h-2 w-24 bg-[#84bd47] mx-auto mb-10 rounded-full"></div>
+            <p class="text-slate-500 text-lg font-medium">
+                {t.services.subtitle}
+            </p>
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-8 lg:gap-10 mb-20">
+            {
+                coreServices.map((service) => (
+                    <div class="bg-white p-10 rounded-[2.5rem] shadow-xl shadow-slate-200/50 border border-slate-100 hover:border-[#84bd47] transition-all group">
+                        <div
+                            class="w-20 h-20 bg-slate-50 rounded-3xl flex items-center justify-center text-[#2b4c8c] mb-10 group-hover:bg-[#2b4c8c] group-hover:text-white transition-all duration-500 shadow-inner"
+                            set:html={service.icon}
+                        />
+                        <h3 class="text-2xl font-black text-[#2b4c8c] mb-4 uppercase tracking-tighter leading-tight">
+                            {service.title}
+                        </h3>
+                        <p class="text-[#547c2a] font-black text-xs mb-8 uppercase tracking-widest">
+                            {service.desc}
+                        </p>
+                        <ul class="space-y-5">
+                            {service.list.map((item) => (
+                                <li class="flex items-start gap-4 text-slate-500 font-bold text-sm leading-snug">
+                                    <div class="w-2 h-2 rounded-full bg-[#84bd47] mt-1.5 shrink-0 shadow-sm shadow-[#84bd47]" />
+                                    <span>{item}</span>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                ))
+            }
+        </div>
+
+        <!-- COMPLEMENTARY SERVICES -->
+        <div
+            class="bg-[#2b4c8c] rounded-[3rem] p-10 lg:p-20 text-white shadow-3xl relative overflow-hidden"
+        >
+            <div
+                class="absolute -top-20 -right-20 w-80 h-80 bg-[#84bd47] opacity-10 rounded-full blur-[100px]"
+            >
+            </div>
+            <div class="text-center mb-16">
+                <h3
+                    class="text-3xl lg:text-4xl font-black tracking-tighter mb-4 uppercase italic"
+                >
+                    {t.additional.title}
+                </h3>
+                <div class="h-1.5 w-24 bg-[#84bd47] mx-auto rounded-full"></div>
+            </div>
+            <div
+                class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-10 relative z-10"
+            >
+                {
+                    addContents.map((content, i) => (
+                        <div class="bg-white/5 border border-white/10 p-8 rounded-3xl flex flex-col items-center text-center lg:items-start lg:text-left gap-5 hover:bg-white/10 transition-all group">
+                            <div class="flex flex-col lg:flex-row items-center gap-4 lg:gap-5">
+                                <div
+                                    class="p-3 bg-white/10 rounded-xl group-hover:bg-[#84bd47] transition-colors shrink-0"
+                                    set:html={addIconsList[i]}
+                                />
+                                <span class="text-[13px] font-black uppercase tracking-[0.15em] leading-tight text-white">
+                                    {content.t}
+                                </span>
+                            </div>
+                            <p class="text-slate-200 text-[13px] leading-relaxed font-medium">
+                                {content.d}
+                            </p>
+                        </div>
+                    ))
+                }
+            </div>
+        </div>
+    </div>
+</section>

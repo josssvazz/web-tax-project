@@ -1,0 +1,141 @@
+---
+import { translations } from "../constants/translations";
+const { lang } = Astro.props;
+const t = translations[lang];
+const isEn = lang === "en";
+
+const bullets = [
+  t.about.bullet1,
+  t.about.bullet2,
+  t.about.bullet3,
+  t.about.bullet4,
+];
+
+// SVG Icon
+const CheckCircleIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check-circle text-[#547c2a]"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>`;
+---
+
+<section id="about" class="py-24 lg:py-32 bg-white">
+  <div class="max-w-5xl mx-auto px-6 lg:px-12 text-center">
+    <div class="space-y-12">
+      <div>
+        <span
+          class="inline-block text-[#547c2a] font-black uppercase tracking-[0.3em] text-[11px] border-b-2 border-[#547c2a] pb-1 mb-8"
+          >{t.about.badge}</span
+        >
+        <h2
+          class="text-4xl lg:text-6xl font-black text-[#2b4c8c] leading-[1.1] tracking-tighter mb-10"
+        >
+          {t.about.title}
+        </h2>
+        <div
+          class="space-y-8 text-slate-600 text-xl leading-relaxed font-medium max-w-3xl mx-auto"
+        >
+          <p>{t.about.p1}</p>
+          <p>{t.about.p2}</p>
+        </div>
+      </div>
+
+      <div
+        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-12 border-t border-slate-100"
+      >
+        {
+          bullets.map((b) => (
+            <div class="flex flex-col items-center gap-4 p-6 rounded-2xl bg-slate-50 border border-slate-100 hover:border-[#84bd47]/30 transition-colors">
+              <div
+                class="w-10 h-10 rounded-full bg-[#547c2a]/10 flex items-center justify-center shrink-0"
+                set:html={CheckCircleIcon}
+              />
+              <span class="text-[10px] font-black uppercase tracking-widest text-[#2b4c8c] text-center leading-tight">
+                {b}
+              </span>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="pt-20">
+        <div
+          class="bg-slate-50 rounded-3xl p-8 md:p-12 relative overflow-hidden border border-slate-100 shadow-sm flex flex-col md:flex-row items-center gap-10 text-left max-w-4xl mx-auto group hover:shadow-xl transition-shadow duration-500"
+        >
+          <!-- Decorative Background -->
+          <div
+            class="absolute top-0 right-0 w-64 h-64 bg-[#84bd47] opacity-5 rounded-full blur-[80px] -mr-20 -mt-20"
+          >
+          </div>
+
+          <!-- Profile Image -->
+          <div class="relative shrink-0">
+            <div
+              class="w-40 h-40 md:w-48 md:h-48 rounded-full overflow-hidden border-[6px] border-white shadow-xl relative z-10 group-hover:border-[#84bd47] transition-colors duration-500"
+            >
+              <!-- Placeholder: Professional Portrait. User will be instructed to replace this src -->
+              <img
+                src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=400&h=400"
+                alt="Carlos Velandia - CPA & Founder"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <!-- Decorative Accent -->
+            <div
+              class="absolute -bottom-2 -right-2 bg-[#84bd47] text-white p-3.5 rounded-full shadow-lg z-20 hover:scale-110 active:scale-95 transition-transform cursor-default"
+              title="Certified Expert"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-award"
+                ><circle cx="12" cy="8" r="6"></circle><path
+                  d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path></svg
+              >
+            </div>
+          </div>
+
+          <!-- Profile Content -->
+          <div class="relative z-10 md:pl-4">
+            <div
+              class="w-12 h-1.5 bg-[#547c2a] mb-6 rounded-full group-hover:w-24 transition-all duration-500"
+            >
+            </div>
+            <h3
+              class="text-3xl md:text-4xl font-black text-[#2b4c8c] mb-2 tracking-tight"
+            >
+              Carlos Velandia
+            </h3>
+            <p
+              class="text-[#547c2a] font-black uppercase tracking-[0.2em] text-xs md:text-sm mb-5"
+            >
+              CPA & Founder
+            </p>
+            <p class="text-slate-600 font-medium leading-relaxed mb-8">
+              {
+                isEn
+                  ? "Committed to delivering excellence in tax strategy, accounting, and business compliance for foreign and domestic clients. Let's optimize your financial future."
+                  : "Comprometido a ofrecer excelencia en estrategia fiscal, contabilidad y cumplimiento empresarial para clientes nacionales y extranjeros. Optimicemos tu futuro financiero."
+              }
+            </p>
+            <div class="flex flex-wrap gap-3">
+              <span
+                class="bg-[#2b4c8c]/5 text-[#2b4c8c] px-4 py-2 rounded-lg text-[10px] font-black uppercase tracking-widest border border-[#2b4c8c]/10"
+              >
+                {isEn ? "30+ Years Exp" : "30+ Años Exp"}
+              </span>
+              <span
+                class="bg-[#2b4c8c]/5 text-[#2b4c8c] px-4 py-2 rounded-lg text-[10px] font-black uppercase tracking-widest border border-[#2b4c8c]/10"
+              >
+                {isEn ? "IRS Certified" : "Certificado IRS"}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

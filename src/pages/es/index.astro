@@ -1,0 +1,36 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Navbar from "../../components/Navbar.astro";
+import Hero from "../../components/Hero.astro";
+import { translations } from "../../constants/translations";
+const t = translations["es"];
+import WhyChooseUs from "../../components/WhyChooseUs.astro";
+import About from "../../components/About.astro";
+import Services from "../../components/Services.astro";
+import Contact from "../../components/Contact.jsx";
+import Footer from "../../components/Footer.astro";
+import WhatsAppButton from "../../components/WhatsAppButton.astro";
+import CalendlyButton from "../../components/CalendlyButton.astro";
+import Reviews from "../../components/Reviews.astro";
+import FAQ from "../../components/FAQ.astro";
+---
+
+<Layout
+	title="Preparación de Impuestos Tampa FL | Expertos en Impuestos | CEV Taxes"
+	description="Preparación profesional de impuestos en Tampa, FL para individuos y pequeñas empresas. Más de 30 años de experiencia. Servicios nacionales expertos, incluyendo ITIN y FIRPTA. ¡Reserve ahora!"
+	lang="es"
+>
+	<Navbar lang="es" />
+	<main>
+		<Hero t={t} lang="es" />
+		<WhyChooseUs lang="es" />
+		<About lang="es" />
+		<Reviews lang="es" />
+		<Services lang="es" />
+		<FAQ lang="es" />
+		<Contact client:load lang="es" />
+	</main>
+	<Footer lang="es" />
+	<WhatsAppButton lang="es" />
+	<CalendlyButton lang="es" />
+</Layout>

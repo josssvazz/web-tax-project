@@ -1,0 +1,109 @@
+---
+import { translations } from "../constants/translations";
+const { lang } = Astro.props;
+const t = translations[lang];
+
+// Images uploaded by the user to the local assets folder
+const reviewImages = [
+    "/src/assets/images/reseña tax services 1.webp",
+    "/src/assets/images/review tax services 2.webp",
+    "/src/assets/images/reseña tax services 3.webp",
+    "/src/assets/images/reseña tax services 4.webp",
+];
+
+// Double the array for the marquee effect on desktop
+const loopedReviews = [...reviewImages, ...reviewImages];
+---
+
+<section
+    id="reviews"
+    class="py-24 bg-slate-50 relative overflow-hidden border-y border-slate-100"
+>
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
+        <div class="text-center mb-16 max-w-3xl mx-auto">
+            <h2
+                class="text-4xl lg:text-5xl font-black text-[#2b4c8c] uppercase tracking-tighter mb-6 italic leading-tight"
+            >
+                {t.reviews.title}
+            </h2>
+            <div class="h-2 w-24 bg-[#84bd47] mx-auto mb-8 rounded-full"></div>
+            <p class="text-slate-500 text-lg font-medium leading-relaxed">
+                {t.reviews.subtitle}
+            </p>
+        </div>
+
+        <!-- MOBILE VERSION: Static Grid (Not movable) -->
+        <div class="grid grid-cols-1 gap-8 md:hidden">
+            {
+                reviewImages.map((src, index) => (
+                    <div class="bg-white rounded-3xl p-2 shadow-xl shadow-slate-200/60 border border-slate-100 overflow-hidden">
+                        <img
+                            src={src}
+                            alt={`Review ${index + 1}`}
+                            class="w-full h-auto object-contain rounded-2xl"
+                            loading="lazy"
+                        />
+                    </div>
+                ))
+            }
+        </div>
+    </div>
+
+    <!-- DESKTOP VERSION: Polished Marquee -->
+    <div
+        class="hidden md:flex relative w-full pt-4 pb-12 overflow-hidden group"
+    >
+        <!-- Edge Gradients -->
+        <div
+            class="absolute top-0 bottom-0 left-0 w-48 bg-gradient-to-r from-slate-50 to-transparent z-20 pointer-events-none"
+        >
+        </div>
+        <div
+            class="absolute top-0 bottom-0 right-0 w-48 bg-gradient-to-l from-slate-50 to-transparent z-20 pointer-events-none"
+        >
+        </div>
+
+        <!-- Marquee Track -->
+        <div
+            class="flex animate-marquee-refined group-hover:[animation-play-state:paused] w-max select-none"
+        >
+            {
+                loopedReviews.map((src, index) => (
+                    <div class="px-6 shrink-0">
+                        <div class="bg-white rounded-[2.5rem] p-6 shadow-2xl shadow-slate-200/50 border border-slate-100 flex items-center justify-center h-64 lg:h-72 w-[380px] lg:w-[450px] hover:-translate-y-2 transition-transform duration-500 overflow-hidden">
+                            <img
+                                src={src}
+                                alt={`Review ${index + 1}`}
+                                class="max-w-full max-h-full object-contain pointer-events-none"
+                                loading="lazy"
+                            />
+                        </div>
+                    </div>
+                ))
+            }
+        </div>
+    </div>
+</section>
+
+<style>
+    @keyframes marquee-refined {
+        0% {
+            transform: translateX(0);
+        }
+        100% {
+            transform: translateX(-50%);
+        }
+    }
+
+    .animate-marquee-refined {
+        animation: marquee-refined 45s linear infinite;
+        will-change: transform;
+    }
+
+    /* Prevent text selection and drag on images */
+    img {
+        -webkit-user-drag: none;
+        user-select: none;
+        -webkit-user-select: none;
+    }
+</style>

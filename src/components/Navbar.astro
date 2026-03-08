@@ -1,0 +1,172 @@
+---
+import CEVLogo from "./CEVLogo.astro";
+import { translations } from "../constants/translations";
+
+const { lang } = Astro.props;
+const t = translations[lang];
+const isEn = lang === "en";
+
+// Inline SVGs for icons
+const MenuIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>`;
+const XIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>`;
+const GlobeIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-globe"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>`;
+---
+
+<nav
+    class="fixed w-full z-50 bg-white/90 backdrop-blur-md border-b border-slate-100 shadow-sm"
+    role="navigation"
+    aria-label="Main Navigation"
+>
+    <div
+        class="max-w-7xl mx-auto px-6 lg:px-12 flex justify-between items-center h-20"
+    >
+        <a
+            href="#home"
+            class="flex items-center cursor-pointer nav-logo"
+            aria-label="Go to home"
+        >
+            <CEVLogo class="h-12 md:h-14 w-auto" />
+        </a>
+
+        <div class="hidden lg:flex items-center space-x-8">
+            {
+                ["home", "about", "services", "contact"].map((item) => (
+                    <a
+                        href={`#${item}`}
+                        class="nav-link text-[11px] font-bold uppercase tracking-widest text-slate-600 hover:text-[#2b4c8c] transition-colors"
+                    >
+                        {t.nav[item]}
+                    </a>
+                ))
+            }
+            <div class="h-6 w-px bg-slate-200 mx-2" aria-hidden="true"></div>
+            <button
+                class="toggle-lang-btn flex items-center gap-2 text-[10px] font-black uppercase text-[#2b4c8c] hover:opacity-70"
+                data-lang={lang}
+                aria-label={lang === "en"
+                    ? "Switch to Spanish"
+                    : "Cambiar a Inglés"}
+            >
+                <span set:html={GlobeIcon} />
+                {lang === "en" ? "ESPAÑOL" : "ENGLISH"}
+            </button>
+            <button
+                onclick="Calendly.initPopupWidget({url: 'https://calendly.com/cev-services/60min'});return false;"
+                class="bg-[#2b4c8c] text-white px-6 py-3 rounded-md font-bold text-xs uppercase tracking-tighter hover:bg-[#547c2a] transition-all"
+            >
+                {t.nav.book}
+            </button>
+        </div>
+
+        <button
+            class="lg:hidden text-slate-900 menu-toggle-btn"
+            aria-label="Open menu"
+            aria-expanded="false"
+        >
+            <span class="menu-icon" set:html={MenuIcon} />
+            <span class="x-icon hidden" set:html={XIcon} />
+        </button>
+    </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div
+    id="mobile-menu"
+    class="fixed inset-0 z-[60] bg-white hidden flex-col p-10 pt-32 space-y-6 lg:hidden overflow-y-auto"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Mobile Navigation Menu"
+>
+    {
+        ["home", "about", "services", "contact"].map((item) => (
+            <a
+                href={`#${item}`}
+                class="nav-link text-3xl font-black text-[#2b4c8c] uppercase text-left tracking-tighter border-b border-slate-100 pb-2"
+            >
+                {t.nav[item]}
+            </a>
+        ))
+    }
+    <button
+        class="toggle-lang-btn text-xl font-bold text-slate-600 flex items-center gap-3 pt-4"
+        data-lang={lang}
+        aria-label={lang === "en" ? "Switch to Spanish" : "Cambiar a Inglés"}
+    >
+        <span set:html={GlobeIcon} />
+        {lang === "en" ? "Switch to Spanish" : "Cambiar a Inglés"}
+    </button>
+    <button
+        onclick="Calendly.initPopupWidget({url: 'https://calendly.com/cev-services/60min'}); document.querySelector('.menu-toggle-btn')?.click(); return false;"
+        class="bg-[#2b4c8c] text-white py-5 rounded-xl font-black uppercase tracking-widest text-center shadow-lg block w-full mt-4"
+    >
+        {t.nav.book}
+    </button>
+</div>
+
+<script>
+    // Navigation logic (Vanilla JS)
+    document.addEventListener("DOMContentLoaded", () => {
+        const menuBtn = document.querySelector(".menu-toggle-btn");
+        const mobileMenu = document.getElementById("mobile-menu");
+        const menuIcon = document.querySelector(".menu-icon");
+        const xIcon = document.querySelector(".x-icon");
+        const navLinks = document.querySelectorAll(".nav-link, .nav-logo");
+        const langBtns = document.querySelectorAll(".toggle-lang-btn");
+
+        // Toggle Mobile Menu
+        if (menuBtn && mobileMenu && menuIcon && xIcon) {
+            menuBtn.addEventListener("click", () => {
+                const isExpanded =
+                    menuBtn.getAttribute("aria-expanded") === "true";
+                menuBtn.setAttribute("aria-expanded", String(!isExpanded));
+                if (isExpanded) {
+                    mobileMenu.classList.add("hidden");
+                    mobileMenu.classList.remove("flex");
+                    menuIcon.classList.remove("hidden");
+                    xIcon.classList.add("hidden");
+                } else {
+                    mobileMenu.classList.remove("hidden");
+                    mobileMenu.classList.add("flex");
+                    menuIcon.classList.add("hidden");
+                    xIcon.classList.remove("hidden");
+                }
+            });
+        }
+
+        // Smooth Scroll & Close Menu
+        navLinks.forEach((link) => {
+            link.addEventListener("click", (e) => {
+                const href = link.getAttribute("href");
+                if (href && href.startsWith("#")) {
+                    e.preventDefault();
+                    const targetId = href.substring(1);
+                    const targetEl = document.getElementById(targetId);
+                    if (targetEl) {
+                        targetEl.scrollIntoView({ behavior: "smooth" });
+                    }
+
+                    // Close mobile menu if open
+                    if (
+                        mobileMenu &&
+                        !mobileMenu.classList.contains("hidden")
+                    ) {
+                        menuBtn.click();
+                    }
+                }
+            });
+        });
+
+        // Language Switcher
+        langBtns.forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const currentLang = btn.getAttribute("data-lang");
+                const newLang = currentLang === "en" ? "es" : "en";
+                if (newLang === "es") {
+                    window.location.href = "/es/";
+                } else {
+                    window.location.href = "/";
+                }
+            });
+        });
+    });
+</script>

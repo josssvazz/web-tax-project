@@ -1,0 +1,41 @@
+---
+import { translations } from "../constants/translations";
+const { lang } = Astro.props;
+const t = translations[lang];
+
+// SVG Icons
+const GlobeIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-globe"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>`;
+const AwardIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-award"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>`;
+const LanguagesIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-languages"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>`;
+
+const whyIcons = [GlobeIcon, AwardIcon, LanguagesIcon];
+const whyContents = [t.why.c1, t.why.c2, t.why.c3];
+---
+
+<section class="bg-white border-b border-slate-100 py-20">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12">
+    <h2
+      class="text-center text-3xl md:text-4xl font-black text-[#2b4c8c] mb-16 uppercase tracking-tighter max-w-3xl mx-auto"
+    >
+      {t.why.title}
+    </h2>
+    <div class="grid md:grid-cols-3 gap-12">
+      {
+        whyContents.map((content, idx) => (
+          <div class="flex flex-col md:flex-row gap-6 items-start text-center md:text-left">
+            <div
+              class="bg-slate-50 p-5 rounded-2xl text-[#2b4c8c] mx-auto md:mx-0 shrink-0 shadow-sm"
+              set:html={whyIcons[idx]}
+            ></div>
+            <div>
+              <h3 class="font-black text-xl text-[#2b4c8c] uppercase tracking-tighter mb-2 leading-none">
+                {content.t}
+              </h3>
+              <p class="text-slate-500 text-sm leading-relaxed">{content.d}</p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
